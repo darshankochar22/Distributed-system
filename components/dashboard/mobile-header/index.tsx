@@ -1,0 +1,66 @@
+import * as React from "react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { SidebarTrigger } from "@/components/ui/sidebar";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import MobileNotifications from "@/components/dashboard/notifications/mobile-notifications";
+import type { MockData } from "@/types/dashboard";
+import BellIcon from "@/components/icons/bell";
+import { Clock3 } from "lucide-react";
+
+interface MobileHeaderProps {
+  mockData: MockData;
+}
+
+export function MobileHeader({ mockData }: MobileHeaderProps) {
+  const unreadCount = mockData.notifications.filter((n) => !n.read).length;
+
+  return (
+    <div className="lg:hidden h-header-mobile sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
+      <div className="flex items-center justify-between px-4 py-3">
+        {/* Left: Sidebar Menu */}
+        <SidebarTrigger />
+
+        {/* Center: Brand */}
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            <div className="h-10 w-10 bg-primary rounded flex items-center justify-center">
+              <Clock3 className="size-5 text-primary-foreground" />
+            </div>
+            <div className="leading-tight">
+              <p className="text-sm font-semibold tracking-wide">ChronoViz</p>
+              <p className="text-[10px] uppercase text-muted-foreground">
+                Clock Visualization
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <Sheet>
+          {/* Right: Notifications Menu */}
+          <SheetTrigger asChild>
+            <Button variant="secondary" size="icon" className="relative">
+              {unreadCount > 0 && (
+                <Badge className="absolute border-2 border-background -top-1 -left-2 h-5 w-5 text-xs p-0 flex items-center justify-center">
+                  {unreadCount > 9 ? "9+" : unreadCount}
+                </Badge>
+              )}
+              <BellIcon className="size-4" />
+            </Button>
+          </SheetTrigger>
+
+          {/* Notifications Sheet */}
+          <SheetContent
+            closeButton={false}
+            side="right"
+            className="w-[80%] max-w-md p-0"
+          >
+            <MobileNotifications
+              initialNotifications={mockData.notifications}
+            />
+          </SheetContent>
+        </Sheet>
+      </div>
+    </div>
+  );
+}
