@@ -56,7 +56,7 @@ ChronoViz is a clock visualization laboratory that helps users understand how lo
 1. Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/darshankochar22/Distributed-system.git
 cd Group_4_Lamport-clock-visualisation
 ```
 
